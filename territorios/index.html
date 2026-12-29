@@ -132,15 +132,15 @@ footer b{color:#fff}
 @media (prefers-reduced-motion:reduce){.type,#map path{transition:none}}
 
 .sec{display:flex;flex-direction:column;gap:6px;margin-top:8px}.sec h2{font-size:clamp(1.25rem,2.4vw,1.6rem)}.sec p{margin:0;color:var(--ink-soft);max-width:78ch}
-.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media (max-width:1000px){.groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.groups{grid-template-columns:minmax(0,1fr)}}
-.group{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.groups{display:grid;grid-template-columns:150px repeat(2,minmax(0,1fr));gap:12px}
+.hint{margin:0;font-weight:700;color:var(--blue-900)}.ax{display:flex;flex-direction:column;justify-content:center;font:600 .95rem/1.3 var(--f-head);color:var(--blue-900)}.ax.col{text-align:center;padding:4px 0}.ax b{font-weight:700;font-size:1.12rem}
+.group{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;padding:14px 18px 16px}.group.main{border:3px solid var(--c);border-top-width:8px;background:#fff6f5}.group .solo{display:none}
+@media (max-width:760px){.groups{grid-template-columns:minmax(0,1fr)}.ax{display:none}.group .solo{display:block}}
 .group h3{font-size:1rem;display:flex;gap:8px;align-items:center}.group h3 i{flex:none;width:14px;height:14px;border-radius:4px;background:var(--c)}
 .group p{margin:6px 0 10px;font-size:.84rem;color:var(--ink-soft)}
 .group .deps{display:flex;flex-wrap:wrap;gap:6px}
 .group .deps button{font-size:.82rem;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer}
-.group .deps button:hover{border-color:var(--c)}.group .deps button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--on)}
+.group .deps button:hover{border-color:var(--c)}.group .deps button[aria-pressed=true]{background:#fff;border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
 .cross{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:18px;align-items:start}
 @media (max-width:900px){.cross{grid-template-columns:minmax(0,1fr)}}
 #xmap{width:100%;height:auto;max-height:560px;display:block}#xmap path{cursor:pointer;stroke-width:.5;transition:opacity .15s}#xmap path.off{opacity:.45}
@@ -217,6 +217,7 @@ details.how{font-size:.88rem;color:var(--ink)}details.how summary{display:inline
    <li>La diferencia respecto de la mediana es un valor referencial y no una estimación de casos ocultos.</li>
    <li>Los datos de 2026 son preliminares.</li></ul></div></details></div>
   <div class="sec"><h2>¿Qué departamentos requieren especial atención?</h2><p id="resTxt"></p><p>Estos resultados permiten orientar la revisión de la cobertura de los servicios y explorar las posibles dificultades que enfrenta la población para acceder a ellos.</p></div>
+  <p class="hint">Seleccione un departamento para consultar sus resultados.</p>
   <div class="groups" id="groups"></div>
   <div class="sec"><h2>Resultados por departamento</h2></div>
   <div class="card ficha" id="xficha" aria-live="polite"></div>
@@ -369,10 +370,10 @@ $('reset').onclick=()=>{S.dep='';$('dep').value='';S.sel=null;draw();zoomTo(null
 draw();
 
 // ===== Comparación entre fuentes por departamento =====
-const G={2:{n:'Atención prioritaria',c:'#c8372d',on:'#fff',d:'Mayores indicadores de violencia y menores registros de atención y denuncia.'},
- 3:{n:'Alta demanda registrada',c:'#26306b',on:'#fff',d:'Mayores indicadores de violencia y mayores registros de atención y denuncia.'},
- 1:{n:'Seguimiento',c:'#7ec4d4',on:'#141a3a',d:'Menores indicadores de violencia y mayores registros de atención y denuncia.'},
- 0:{n:'Revisión complementaria',c:'#b9bfcc',on:'#141a3a',d:'Menores indicadores de violencia y menores registros de atención y denuncia.'}};
+const G={2:{n:'Atención prioritaria',c:'#c8372d',on:'#fff',d:'Mayores indicadores de violencia y menores registros de atención y denuncia.',m:'Corresponde revisar si la población accede a los servicios.'},
+ 3:{n:'Alta demanda registrada',c:'#26306b',on:'#fff',d:'Mayores indicadores de violencia y mayores registros de atención y denuncia.',m:'Los servicios reciben una demanda elevada.'},
+ 1:{n:'Seguimiento',c:'#7ec4d4',on:'#141a3a',d:'Menores indicadores de violencia y mayores registros de atención y denuncia.',m:'Corresponde mantener el seguimiento de los casos.'},
+ 0:{n:'Revisión complementaria',c:'#b9bfcc',on:'#141a3a',d:'Menores indicadores de violencia y menores registros de atención y denuncia.',m:'Corresponde verificar si los registros reflejan la situación del departamento.'}};
 const NM={'Ancash':'Áncash','Apurimac':'Apurímac','Huanuco':'Huánuco','Junin':'Junín','San Martin':'San Martín','Madre De Dios':'Madre de Dios'},nm=d=>NM[d]||d;
 const SRC=[{t:'Violencia de pareja alguna vez',s:'INEI, ENDES 2023–2025 · mujeres de 15 a 49 años',f:v=>v.toLocaleString('es-PE',{minimumFractionDigits:1})+' %'},
  {t:'Feminicidios',s:'INEI-CEIC, promedio anual 2023–2025 · por 100 mil habitantes',f:v=>v.toLocaleString('es-PE',{minimumFractionDigits:2})},
@@ -381,7 +382,7 @@ const SRC=[{t:'Violencia de pareja alguna vez',s:'INEI, ENDES 2023–2025 · muj
  {t:'Atenciones en establecimientos de salud',s:'MINSA, 2025 · por 100 mil habitantes · solo contexto',f:v=>fmt(Math.round(v))}];
 let XS='21';
 const XK=Object.keys(X).sort((a,b)=>nm(X[a].dep).localeCompare(nm(X[b].dep),'es'));
-$('groups').innerHTML=[2,3,1,0].map(g=>`<div class="group" style="--c:${G[g].c};--on:${G[g].on}"><h3><i></i>${G[g].n}</h3><p>${G[g].d}</p><div class="deps">${XK.filter(k=>X[k].g===g).map(k=>`<button type="button" data-k="${k}">${nm(X[k].dep)}</button>`).join('')}</div></div>`).join('');
+$('groups').innerHTML='<span class="ax"></span><div class="ax col"><span><b>Menos</b> atención y denuncia</span></div><div class="ax col"><span><b>Más</b> atención y denuncia</span></div>'+[2,3,0,1].map(g=>`${g===2?'<div class="ax"><b>Mayores</b> indicadores de violencia</div>':g===0?'<div class="ax"><b>Menores</b> indicadores de violencia</div>':''}<div class="group${g===2?' main':''}" style="--c:${G[g].c};--on:${G[g].on}"><h3><i></i>${G[g].n}</h3><p class="solo">${G[g].d}</p><p>${G[g].m}</p><div class="deps">${XK.filter(k=>X[k].g===g).map(k=>`<button type="button" data-k="${k}">${nm(X[k].dep)}</button>`).join('')}</div></div>`).join('');
 const med=i=>XK.map(k=>X[k].v[i]).sort((a,b)=>a-b)[12];
 const posn=(i,k)=>{const v=X[k].v[i],lo=XK.filter(o=>X[o].v[i]<v).length,eq=XK.filter(o=>X[o].v[i]===v).length;return(lo+(eq-1)/2)/24*100};
 const GAP=Object.fromEntries(XK.map(k=>[k,(posn(0,k)+posn(1,k)-posn(2,k)-posn(3,k))/2])),NC=Object.fromEntries(XK.map(k=>[k,AG['2026'][k][0]])),NT=AG['2026'].PE[0];
