@@ -134,6 +134,7 @@ footer b{color:#fff}
 dialog.vg{border:0;padding:0;border-radius:18px;background:var(--blue-900);color:#fff;width:min(1080px,94vw,calc((100dvh - 150px)*16/9));max-width:none;overflow:hidden;box-shadow:0 24px 80px #0008}dialog.vg::backdrop{background:#0b0f24cc}
 .vg .vh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px}.vg h2{color:#fff;font-size:1.1rem}.vg video{display:block;width:100%;aspect-ratio:16/9;background:#141a3a}
 .vg .vx{all:unset;cursor:pointer;font-weight:700;font-size:.9rem;padding:8px 14px;border-radius:10px;border:1px solid #ffffff66}.vg .vx:hover{background:#ffffff1f}.vg .vx:focus-visible,.vbtn:focus-visible{outline:3px solid var(--sky-400);outline-offset:2px}
+.vw{position:relative}.vs{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:50%;top:18px;transform:translateX(-50%);white-space:nowrap;padding:12px 22px;border-radius:30px;background:#eca739;color:var(--blue-900);font-weight:800;box-shadow:0 6px 24px #0007}.vs[hidden]{display:none}.vs:hover{background:#f4bd62}.vs:focus-visible{outline:3px solid #fff}
 .vbtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;margin-top:16px;padding:10px 18px;border-radius:10px;background:var(--sky-400);color:var(--blue-900);font-weight:800}.vbtn:hover{background:#a3d8e4}
 @media print{dialog.vg{display:none!important}}
 .sec{display:flex;flex-direction:column;gap:6px;margin-top:8px}.sec h2{font-size:clamp(1.25rem,2.4vw,1.6rem)}.sec p{margin:0;color:var(--ink-soft);max-width:78ch}
@@ -452,9 +453,10 @@ $('resTxt').innerHTML=`Al comparar las distintas fuentes de información, se ide
 pickX('21');setStep(0);
 </script>
 
-<dialog class="vg" id="vg" aria-labelledby="vgT"><div class="vh"><h2 id="vgT">Videoguía: cómo utilizar Territorios prioritarios</h2><button type="button" class="vx" id="vClose">Omitir</button></div><video id="vid" controls muted playsinline preload="none" poster="videoguia-portada.jpg" src="videoguia.mp4"></video></dialog>
+<dialog class="vg" id="vg" aria-labelledby="vgT"><div class="vh"><h2 id="vgT">Videoguía: cómo utilizar Territorios prioritarios</h2><button type="button" class="vx" id="vClose">Omitir</button></div><div class="vw"><video id="vid" controls playsinline preload="none" poster="videoguia-portada.jpg" src="videoguia.mp4?v=2"></video><button type="button" class="vs" id="vSnd" hidden>Activar sonido</button></div></dialog>
 <script>
-{const g=document.getElementById('vg'),v=document.getElementById('vid'),open=()=>{if(g.open)return;g.showModal();v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})};
+{const g=document.getElementById('vg'),v=document.getElementById('vid'),s=document.getElementById('vSnd'),open=()=>{if(g.open)return;g.showModal();v.currentTime=0;v.muted=false;s.hidden=true;v.play().catch(()=>{if(!g.open)return;v.muted=true;s.hidden=false;v.play().catch(()=>{})})};
+s.onclick=()=>{v.muted=false;v.currentTime=0;s.hidden=true;v.play()};v.addEventListener('volumechange',()=>{if(!v.muted)s.hidden=true});
 document.getElementById('vOpen').onclick=open;document.getElementById('vClose').onclick=()=>g.close();
 g.addEventListener('click',e=>{if(e.target===g)g.close()});g.addEventListener('close',()=>v.pause());v.addEventListener('ended',()=>g.close());
 if(g.showModal)open()}
