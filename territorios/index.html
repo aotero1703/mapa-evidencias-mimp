@@ -131,6 +131,11 @@ footer p{margin:0;font-size:.82rem;max-width:90ch}
 footer b{color:#fff}
 @media (prefers-reduced-motion:reduce){.type,#map path{transition:none}}
 
+dialog.vg{border:0;padding:0;border-radius:18px;background:var(--blue-900);color:#fff;width:min(1080px,94vw,calc((100dvh - 150px)*16/9));max-width:none;overflow:hidden;box-shadow:0 24px 80px #0008}dialog.vg::backdrop{background:#0b0f24cc}
+.vg .vh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px}.vg h2{color:#fff;font-size:1.1rem}.vg video{display:block;width:100%;aspect-ratio:16/9;background:#141a3a}
+.vg .vx{all:unset;cursor:pointer;font-weight:700;font-size:.9rem;padding:8px 14px;border-radius:10px;border:1px solid #ffffff66}.vg .vx:hover{background:#ffffff1f}.vg .vx:focus-visible,.vbtn:focus-visible{outline:3px solid var(--sky-400);outline-offset:2px}
+.vbtn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;margin-top:16px;padding:10px 18px;border-radius:10px;background:var(--sky-400);color:var(--blue-900);font-weight:800}.vbtn:hover{background:#a3d8e4}
+@media print{dialog.vg{display:none!important}}
 .sec{display:flex;flex-direction:column;gap:6px;margin-top:8px}.sec h2{font-size:clamp(1.25rem,2.4vw,1.6rem)}.sec p{margin:0;color:var(--ink-soft);max-width:78ch}
 .groups{display:grid;grid-template-columns:150px repeat(2,minmax(0,1fr));gap:12px}
 .hint{margin:0;font-weight:700;color:var(--blue-900)}.ax{display:flex;flex-direction:column;justify-content:center;font:600 .95rem/1.3 var(--f-head);color:var(--blue-900)}.ax.col{text-align:center;padding:4px 0}.ax b{font-weight:700;font-size:1.12rem}
@@ -192,6 +197,7 @@ details.how{font-size:.88rem;color:var(--ink)}details.how summary{display:inline
     <h1>Territorios prioritarios</h1>
     <p class="hq">¿En qué territorios debemos fortalecer la respuesta frente a la violencia?</p>
     <p>No siempre los departamentos donde se registran más casos son aquellos donde existe mayor violencia. Por ello, esta herramienta reúne información de distintas instituciones del Estado para identificar territorios que requieren especial atención y orientar las intervenciones del MIMP.</p>
+  <button type="button" class="vbtn" id="vOpen">Ver videoguía</button>
   </div>
 </section>
 
@@ -446,4 +452,11 @@ $('resTxt').innerHTML=`Al comparar las distintas fuentes de información, se ide
 pickX('21');setStep(0);
 </script>
 
+<dialog class="vg" id="vg" aria-labelledby="vgT"><div class="vh"><h2 id="vgT">Videoguía: cómo utilizar Territorios prioritarios</h2><button type="button" class="vx" id="vClose">Omitir</button></div><video id="vid" controls muted playsinline preload="none" poster="videoguia-portada.jpg" src="videoguia.mp4"></video></dialog>
+<script>
+{const g=document.getElementById('vg'),v=document.getElementById('vid'),open=()=>{if(g.open)return;g.showModal();v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})};
+document.getElementById('vOpen').onclick=open;document.getElementById('vClose').onclick=()=>g.close();
+g.addEventListener('click',e=>{if(e.target===g)g.close()});g.addEventListener('close',()=>v.pause());v.addEventListener('ended',()=>g.close());
+if(g.showModal)open()}
+</script>
 </body></html>
