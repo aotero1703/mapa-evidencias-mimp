@@ -165,11 +165,11 @@ footer b{color:#fff}
 .brow:hover{background:var(--bg)}.brow:focus-visible{outline:3px solid var(--sky-400)}.brow.on{background:#e9edf8}.brow .r{text-align:right;color:var(--ink-soft);font-variant-numeric:tabular-nums}.brow .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .brow.pri .nmx{font-weight:800;color:#b32d23}.brow .trk{position:relative;height:12px}.brow .trk i{position:absolute;top:0;bottom:0;border-radius:3px;transition:left .9s,width .9s,background .6s}
 #xmap path{transition:fill .9s,stroke .9s,opacity .15s}
-.bump-h{font-size:.82rem;color:var(--ink-soft);margin:0 0 8px}
+.bax{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 70px 4px 156px;font-size:.78rem;font-weight:700;line-height:1.2;color:var(--blue-900)}.bax[hidden]{display:none}.bax span:first-child{text-align:right}@media (max-width:560px){.bax{padding:0 0 6px}}.bump-h{font-size:.82rem;color:var(--ink-soft);margin:0 0 8px}
 .keyx{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--ink-soft);margin:0 0 8px;min-height:22px}.keyx i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:5px;vertical-align:-2px}
 .fh{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:4px}.fh h3{font-size:1.6rem}.fh label{margin-left:auto;font-size:.84rem;font-weight:700}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:start}@media (max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr)}}
-.path3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 4px}.path3 div{background:var(--bg);border-radius:12px;padding:10px 12px}.path3 div.hi{background:var(--blue-900);color:#fff}.path3 b{display:block;font-family:var(--f-head);font-size:1.35rem;line-height:1.2}.path3 span{font-size:.78rem;color:var(--ink-soft)}.path3 .hi span{color:#d4daf0}
+.pos{margin:14px 0 -8px;font-weight:700;font-size:.86rem;color:var(--blue-900)}.path3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 4px}.path3 div{background:var(--bg);border-radius:12px;padding:10px 12px}.path3 div.hi{background:var(--blue-900);color:#fff}.path3 b{display:block;font-family:var(--f-head);font-size:1.35rem;line-height:1.2}.path3 span{font-size:.78rem;color:var(--ink-soft)}.path3 .hi span{color:#d4daf0}
 .blk{border-top:1px solid var(--line);padding:12px 0}.blk h4{margin:0 0 4px;font-family:var(--f-head);font-size:.95rem;color:var(--blue-900)}.blk p{margin:0}.blk ol{margin:4px 0 0;padding-left:20px}.blk small{display:block;color:var(--ink-soft);margin-top:4px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}.go.alt{background:#fff;color:var(--blue-900);border:1px solid var(--line)}.go.alt:hover{background:var(--bg)}
 details.annex{border:1px solid var(--line);border-radius:16px;background:#fff}details.annex>summary{cursor:pointer;padding:16px 20px;font-family:var(--f-head);font-weight:600;font-size:1.08rem;color:var(--blue-900)}details.annex>summary span{display:block;font-family:var(--f-body);font-weight:400;font-size:.88rem;color:var(--ink-soft);margin-top:2px}
@@ -199,7 +199,7 @@ details.how{font-size:.88rem;color:var(--ink)}details.how summary{display:inline
   <div class="steps" id="steps" role="group" aria-label="Etapas del análisis"></div>
   <div class="lect" aria-live="polite"><p id="lect"></p><button type="button" class="go" id="next"></button></div>
   <div class="cross"><div class="card"><div class="head"><h2 id="xmTitle"></h2></div><div class="keyx" id="xkey"></div><svg id="xmap" role="img" aria-label="Mapa de departamentos según la etapa del análisis"></svg></div>
-   <div class="card"><div class="head"><h2 id="bTitle"></h2></div><p class="bump-h" id="bSub"></p><div class="bump" id="bump"></div></div></div>
+   <div class="card"><div class="head"><h2 id="bTitle"></h2></div><p class="bump-h" id="bSub"></p><div class="bax" id="bAx" hidden><span>Predomina la atención y denuncia</span><span>Predomina la violencia</span></div><div class="bump" id="bump"></div></div></div>
   <div class="nota"><p>La clasificación se realiza comparando los resultados entre departamentos. Un menor número de casos registrados no necesariamente significa que exista menos violencia. Asimismo, las diferencias entre fuentes no constituyen una medición directa del subregistro.</p>
   <details class="how"><summary>¿Cómo se identifican los territorios prioritarios?</summary><div class="hb">
    <h3>Metodología</h3><ul>
@@ -214,9 +214,9 @@ details.how{font-size:.88rem;color:var(--ink)}details.how summary{display:inline
    <h3>Limitaciones</h3><ul>
    <li>La ENDES es una encuesta y tiene margen de error. Los feminicidios son pocos casos por departamento.</li>
    <li>Las atenciones del MINSA (2025) se muestran como contexto y no definen la categoría, porque aún no hay datos comparables a setiembre de 2026.</li>
-   <li>La diferencia respecto de la mediana es un valor referencial y no una estimación de casos ocultos.</li>
+   <li>La diferencia respecto del valor central (mediana) es un valor referencial y no una estimación de casos ocultos.</li>
    <li>Los datos de 2026 son preliminares.</li></ul></div></details></div>
-  <div class="sec"><h2>¿Qué departamentos requieren especial atención?</h2><p id="resTxt"></p><p>Estos resultados permiten orientar la revisión de la cobertura de los servicios y explorar las posibles dificultades que enfrenta la población para acceder a ellos.</p></div>
+  <div class="sec" id="prior"><h2>¿Qué departamentos requieren especial atención?</h2><p id="resTxt"></p><p>Estos resultados permiten orientar la revisión de la cobertura de los servicios y explorar las posibles dificultades que enfrenta la población para acceder a ellos.</p></div>
   <p class="hint">Seleccione un departamento para consultar sus resultados.</p>
   <div class="groups" id="groups"></div>
   <div class="sec"><h2>Resultados por departamento</h2></div>
@@ -388,7 +388,7 @@ const posn=(i,k)=>{const v=X[k].v[i],lo=XK.filter(o=>X[o].v[i]<v).length,eq=XK.f
 const GAP=Object.fromEntries(XK.map(k=>[k,(posn(0,k)+posn(1,k)-posn(2,k)-posn(3,k))/2])),NC=Object.fromEntries(XK.map(k=>[k,AG['2026'][k][0]])),NT=AG['2026'].PE[0];
 const STEP=[{b:'Número de casos',s:'¿En qué departamentos se registran más casos de violencia?',val:k=>NC[k],f:v=>fmt(v),t:'Casos atendidos en CEM',u:'Número de casos, enero–setiembre de 2026.'},
  {b:'Tasas por población',s:'¿Qué sucede cuando tomamos en cuenta el tamaño de la población de cada departamento?',val:k=>X[k].v[2],f:v=>fmt(Math.round(v)),t:'Tasa de casos atendidos en CEM',u:'Casos por cada 100 mil habitantes, enero–setiembre de 2026.'},
- {b:'Comparación entre fuentes',s:'¿Los registros de atención y denuncia guardan relación con los indicadores de violencia?',val:k=>GAP[k],f:v=>(v>0?'+':v<0?'−':'')+Math.abs(Math.round(v)),t:'Diferencia entre puntajes',u:'Puntaje de indicadores de violencia menos puntaje de atención y denuncia.'}];
+ {b:'Comparación entre fuentes',s:'¿Los registros de atención y denuncia guardan relación con los indicadores de violencia?',val:k=>GAP[k],f:v=>(v>0?'+':v<0?'−':'')+Math.abs(Math.round(v)),t:'Diferencia entre puntajes',u:'Cada departamento recibe un puntaje de 0 a 100 en violencia y otro en atención y denuncia. La barra muestra la diferencia entre ambos.'}];
 const ORD=STEP.map(s=>[...XK].sort((a,b)=>s.val(b)-s.val(a))),ROW=ORD.map(o=>Object.fromEntries(o.map((k,i)=>[k,i]))),RK=STEP.map(s=>Object.fromEntries(XK.map(k=>[k,1+XK.filter(o=>s.val(o)>s.val(k)+1e-9).length])));
 const RAMP=['#dce9f1','#b5d0df','#84b0c9','#4887ac','#24547a'];let ST=0;
 const PRI=XK.filter(k=>X[k].g===2);
@@ -404,25 +404,25 @@ function setStep(i){ST=i;const s=STEP[i],o=ORD[i],a=o[0],mx=Math.max(...XK.map(k
  document.querySelectorAll('.step').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.i)===i));
  $('lect').innerHTML=`<b class="mq">${s.s}</b>`+[`<b>${D(a)}</b> concentra el <b>${Math.round(NC[a]/NT*100)} %</b> de los casos atendidos en los CEM.`,
   `<b>${D(a)}</b> pasa al primer lugar y <b>${D('15')}</b> desciende del puesto ${RK[0]['15']} al <b>${RK[1]['15']}</b>.`,
-  `<b>${D(pr[0])}</b> pasa del puesto ${RK[1][pr[0]]} al <b>${RK[2][pr[0]]}</b>${RK[2][pr[1]]===RK[2][pr[0]]?', junto con <b>'+D(pr[1])+'</b>':''}.`][i];
- $('next').textContent=i<2?`Continuar: ${STEP[i+1].b.toLowerCase()}`:'Volver a la etapa 01';
- $('xmTitle').textContent=i===2?'Categorías de priorización':s.t;$('bTitle').textContent=i===2?s.t:'Orden de los departamentos';$('bSub').textContent=s.u+' En rojo, los departamentos de atención prioritaria.';
+  `<b>${D(pr[0])}</b> pasa del puesto ${RK[1][pr[0]]} al <b>${RK[2][pr[0]]}</b>${RK[2][pr[1]]===RK[2][pr[0]]?', junto con <b>'+D(pr[1])+'</b>':''}: mayores indicadores de violencia y menores registros de atención y denuncia.`][i];
+ $('next').textContent=i<2?`Continuar: ${STEP[i+1].b.toLowerCase()}`:'Ver departamentos prioritarios';
+ $('xmTitle').textContent=i===2?'Categorías de priorización':s.t;$('bTitle').textContent=i===2?s.t:'Orden de los departamentos';$('bSub').textContent=s.u+(i<2?' En rojo, los departamentos de atención prioritaria.':'');$('bAx').hidden=i<2;
  $('xkey').innerHTML=i<2?[4,3,2,1,0].map(n=>`<span><i style="background:${RAMP[n]}"></i>${['Puestos 21–25','16–20','11–15','6–10','Puestos 1–5'][n]}</span>`).join(''):[2,3,1,0].map(g=>`<span><i style="background:${G[g].c}"></i>${G[g].n}</span>`).join('');
  document.querySelectorAll('.brow').forEach(r=>{const k=r.dataset.k,v=s.val(k),b=r.querySelector('i'),w=Math.abs(v)/mx*100;r.style.transform=`translateY(${ROW[i][k]*23}px)`;r.querySelector('.r').textContent=RK[i][k];r.querySelector('.v').textContent=s.f(v);
-  b.style.left=i===2?(v<0?50-w/2:50)+'%':'0%';b.style.width=(i===2?w/2:w)+'%';b.style.background=PRI.includes(k)?'#c8372d':i===2?'#b9bfcc':'#4887ac'});
+  b.style.left=i===2?(v<0?50-w/2:50)+'%':'0%';b.style.width=(i===2?w/2:w)+'%';b.style.background=i===2?G[X[k].g].c:PRI.includes(k)?'#c8372d':'#4887ac'});
  paintX()}
 function paintX(){xp.attr('fill',f=>fillX(kf(f))).attr('stroke',f=>kf(f)===XS?'#171c33':fillX(kf(f))).attr('stroke-width',f=>kf(f)===XS?1:.5)}
-document.querySelectorAll('.step').forEach(b=>b.onclick=()=>setStep(Number(b.dataset.i)));$('next').onclick=()=>setStep((ST+1)%3);
+document.querySelectorAll('.step').forEach(b=>b.onclick=()=>setStep(Number(b.dataset.i)));$('next').onclick=()=>ST<2?setStep(ST+1):$('prior').scrollIntoView({behavior:RM?'auto':'smooth'});
 document.querySelectorAll('.brow').forEach(b=>b.onclick=()=>pickX(b.dataset.k));
 function strip(i){const vs=XK.map(k=>X[k].v[i]),lo=Math.min(...vs),hi=Math.max(...vs),x=v=>(1+98*(v-lo)/(hi-lo)).toFixed(1)+'%',md=[...vs].sort((a,b)=>a-b)[12];
  return `<svg aria-hidden="true"><line x1="0" x2="100%" y1="11" y2="11" stroke="#e3e6ee" stroke-width="2"/><line x1="${x(md)}" x2="${x(md)}" y1="2" y2="20" stroke="#4a5068" stroke-width="1.5"/>${XK.filter(k=>k!==XS).map(k=>`<circle cx="${x(X[k].v[i])}" cy="11" r="4" fill="#b9bfcc" opacity=".75"/>`).join('')}<circle cx="${x(X[XS].v[i])}" cy="11" r="7.5" fill="${G[X[XS].g].c}" stroke="#fff" stroke-width="2"/></svg>`}
 function reading(k){const v=X[k].v,m=[0,1,2,3,4].map(med),up=i=>v[i]>m[i],eq=i=>v[i]===m[i],N=['violencia de pareja','feminicidios','casos atendidos en CEM','denuncias ante la PNP','atenciones de salud'];
  const a=[0,1,2,3,4].filter(up),b=[0,1,2,3,4].filter(i=>!up(i)&&!eq(i)),c=[0,1,2,3,4].filter(eq),p=[];
- if(a.length)p.push(`supera la mediana en ${JL(a.map(i=>N[i]))}`);if(b.length)p.push(`se ubica por debajo en ${JL(b.map(i=>N[i]))}`);if(c.length)p.push(`coincide con la mediana en ${JL(c.map(i=>N[i]))}`);
+ if(a.length)p.push(`supera el valor central de los departamentos en ${JL(a.map(i=>N[i]))}`);if(b.length)p.push(`se ubica por debajo en ${JL(b.map(i=>N[i]))}`);if(c.length)p.push(`coincide con el valor central en ${JL(c.map(i=>N[i]))}`);
  return X[k].dep+' '+JL(p).replace(/, se ubica/,'; se ubica')+'.'}
 function action(k){const v=X[k].v,c=v[2]>=med(2),p=v[3]>=med(3),s=v[4]>=med(4),g=X[k].g;
- let t=!c&&!p?'Fortalecer la detección de casos y el acceso tanto a los CEM como a la denuncia policial.':c&&!p?'Fortalecer el acceso a la denuncia policial y la articulación entre los CEM y la PNP, dado que la atención se registra principalmente en los CEM.':!c&&p?'Fortalecer la derivación de la PNP a los CEM, dado que las denuncias superan la mediana y los casos atendidos en CEM se ubican por debajo.':'Mantener el acceso a los servicios y reforzar la protección y el seguimiento de los casos registrados.';
- if((g===2||g===0)&&s)t+=' El sector salud registra atenciones sobre la mediana y puede constituir una vía de detección y derivación.';return t}
+ let t=!c&&!p?'Fortalecer la detección de casos y el acceso tanto a los CEM como a la denuncia policial.':c&&!p?'Fortalecer el acceso a la denuncia policial y la articulación entre los CEM y la PNP, dado que la atención se registra principalmente en los CEM.':!c&&p?'Fortalecer la derivación de la PNP a los CEM, dado que las denuncias superan el valor central y los casos atendidos en CEM se ubican por debajo.':'Mantener el acceso a los servicios y reforzar la protección y el seguimiento de los casos registrados.';
+ if((g===2||g===0)&&s)t+=' El sector salud registra atenciones por encima del valor central y puede constituir una vía de detección y derivación.';return t}
 function gapTo(k){const x=X[k],pob=R.provincias.filter(p=>p.c.slice(0,2)===k).reduce((a,p)=>a+p.pob,0),r=n=>fmt(n>=1000?Math.round(n/100)*100:Math.round(n/10)*10),o=[];
  [[2,'casos atendidos en CEM'],[3,'denuncias ante la PNP']].forEach(([i,n])=>{const d=(med(i)-x.v[i])*pob/1e5;if(d>=10)o.push(`<b>${r(d)}</b> ${n}`)});return o}
 function pickX(k){XS=k;const x=X[k],g=G[x.g];paintX();
@@ -431,10 +431,10 @@ function pickX(k){XS=k;const x=X[k],g=G[x.g];paintX();
  const pv=R.provincias.filter(p=>p.c.slice(0,2)===k).map(p=>({p,n:AG['2026'][p.c][0]})).filter(o=>o.n>=0).sort((a,b)=>a.n/a.p.pob-b.n/b.p.pob),gp=gapTo(k);
  $('xficha').innerHTML=`<div class="fh"><h3>${x.dep}</h3><span class="pill" style="background:${g.c};color:${g.on}">${g.n}</span><label>Departamento <select id="xsel">${XK.map(o=>`<option value="${o}"${o===k?' selected':''}>${X[o].dep}</option>`).join('')}</select></label></div>
  ${x.firme?'':'<p class="note">Resultado cercano al límite: la categoría puede variar según la fuente o el año utilizado.</p>'}
- <div class="path3"><div><b>${RK[0][k]}.º</b><span>por número de casos</span></div><div><b>${RK[1][k]}.º</b><span>por tasa de casos atendidos</span></div><div class="hi"><b>${RK[2][k]}.º</b><span>por diferencia entre puntajes</span></div></div>
- <div class="fgrid"><div><p class="axis-h">Indicadores de violencia</p>${row(0)}${row(1)}<p class="axis-h">Registros de atención y denuncia</p>${row(2)}${row(3)}${row(4)}<p class="context">Cada punto gris representa otro departamento. La línea vertical indica la mediana.</p></div>
+ <p class="pos">Puesto entre los 25 territorios</p><div class="path3"><div><b>${RK[0][k]}.º</b><span>por número de casos</span></div><div><b>${RK[1][k]}.º</b><span>por tasa de casos atendidos</span></div><div class="hi"><b>${RK[2][k]}.º</b><span>por diferencia entre puntajes</span></div></div>
+ <div class="fgrid"><div><p class="axis-h">Indicadores de violencia</p>${row(0)}${row(1)}<p class="axis-h">Registros de atención y denuncia</p>${row(2)}${row(3)}${row(4)}<p class="context">Cada punto gris representa otro departamento. La línea vertical indica el valor central (mediana): la mitad se ubica por encima y la otra mitad por debajo.</p></div>
  <div><div class="blk" style="border-top:0"><h4>¿Cómo interpretar estos indicadores?</h4><p>${reading(k)}</p></div>
- <div class="blk"><h4>Diferencia respecto de la mediana</h4><p>${gp.length?`Para alcanzar la tasa mediana, entre enero y setiembre se habrían requerido alrededor de ${gp.join(' y ')} adicionales.`:'El departamento alcanza la tasa mediana tanto en casos atendidos en CEM como en denuncias ante la PNP.'}</p>${gp.length?'<small>Valor referencial. No constituye una estimación de casos ocultos.</small>':''}</div>
+ <div class="blk"><h4>Diferencia respecto del valor central</h4><p>${gp.length?`Para igualar el valor central de los departamentos, entre enero y setiembre se habrían requerido alrededor de ${gp.join(' y ')} adicionales.`:'El departamento alcanza el valor central tanto en casos atendidos en CEM como en denuncias ante la PNP.'}</p>${gp.length?'<small>Valor referencial. No constituye una estimación de casos ocultos.</small>':''}</div>
  ${pv.length>1?`<div class="blk"><h4>Provincias con menor atención registrada</h4><ol>${pv.slice(0,3).map(o=>`<li>${o.p.prov}: ${fmt(Math.round(o.n/o.p.pob*1e5))} casos por 100 mil habitantes</li>`).join('')}</ol><small>Casos atendidos en CEM según domicilio, enero–setiembre de 2026. Tasa departamental: ${fmt(Math.round(x.v[2]))}.</small></div>`:''}
  <div class="blk"><h4>Orientación sugerida</h4><p>${action(k)}</p></div>
  <div class="btns"><button type="button" class="go" id="goPrint">Imprimir o guardar en PDF</button><button type="button" class="go alt" id="goProv">Ver detalle provincial</button></div></div></div>`;
