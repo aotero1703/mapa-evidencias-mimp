@@ -443,7 +443,7 @@ const dif=(k,i)=>Math.round((X[k].v[i]/med(i)-1)*100);
 function strip(i){const d=dif(XS,i),mx=Math.max(40,...[0,1,2,3,4].map(n=>Math.abs(dif(XS,n)))),w=Math.abs(d)/mx*50;
  return `<div class="dv"><i style="left:${d<0?50-w:50}%;width:${w}%;background:${G[X[XS].g].c}"></i></div>`}
 function reading(k){const v=X[k].v,g=X[k].g,al=g>=2,mu=g===1||g===3,hi=i=>v[i]>=med(i),ok=(a,b,q)=>hi(a)===q&&hi(b)===q?-1:hi(a)===q?a:hi(b)===q?b:-1,a=ok(0,1,al),b=ok(2,3,mu);
- return `<b>${X[k].dep}</b> presenta${a<0?', en conjunto, indicadores de violencia '+(al?'altos':'bajos'):`un nivel ${al?'alto':'bajo'} de ${a===0?'violencia de pareja':'feminicidios'}`}${al===mu?' y también ':al?', pero ':' y '}${b<0?`registros ${mu?'altos':'bajos'} de atención y denuncia`:`una tasa ${mu?'alta':'baja'} de ${b===2?'casos atendidos en CEMF':'denuncias ante la PNP'}`}, en comparación con los demás departamentos.`}
+ return `<b>${X[k].dep}</b> presenta${a<0?', en conjunto, indicadores de violencia '+(al?'altos':'bajos'):` un nivel ${al?'alto':'bajo'} de ${a===0?'violencia de pareja':'feminicidios'}`}${al===mu?' y también ':al?', pero ':' y '}${b<0?`registros ${mu?'altos':'bajos'} de atención y denuncia`:`una tasa ${mu?'alta':'baja'} de ${b===2?'casos atendidos en CEMF':'denuncias ante la PNP'}`}, en comparación con los demás departamentos.`}
 function action(k){const v=X[k].v,c=v[2]>=med(2),p=v[3]>=med(3),s=v[4]>=med(4),g=X[k].g;
  let t=!c&&!p?'Fortalecer la detección de casos y el acceso tanto a los CEMF como a la denuncia policial.':c&&!p?'Fortalecer el acceso a la denuncia policial y la articulación entre los CEMF y la PNP, dado que la atención se registra principalmente en los CEMF.':!c&&p?'Fortalecer la derivación de la PNP a los CEMF, dado que las denuncias superan el punto medio y los casos atendidos en CEMF se ubican por debajo.':'Mantener el acceso a los servicios y reforzar la protección y el seguimiento de los casos registrados.';
  if((g===2||g===0)&&s)t+=' El sector salud registra atenciones por encima del punto medio y puede constituir una vía de detección y derivación.';return t}
@@ -471,7 +471,7 @@ $('resTxt').innerHTML=`Al comparar las distintas fuentes de información, se ide
 pickX('21');setView(0);
 </script>
 
-<dialog class="vg" id="vg" aria-labelledby="vgT"><div class="vh"><h2 id="vgT">Videoguía: cómo utilizar Territorios prioritarios</h2><button type="button" class="vx" id="vClose">Omitir</button></div><div class="vw"><video id="vid" controls playsinline preload="none" poster="videoguia-portada.jpg" src="videoguia.mp4?v=2"></video><button type="button" class="vs" id="vSnd" hidden>Activar sonido</button></div></dialog>
+<dialog class="vg" id="vg" aria-labelledby="vgT"><div class="vh"><h2 id="vgT">Videoguía: cómo utilizar Territorios prioritarios</h2><button type="button" class="vx" id="vClose">Omitir</button></div><div class="vw"><video id="vid" controls playsinline preload="none" poster="videoguia-portada.jpg" src="videoguia.mp4?v=3"></video><button type="button" class="vs" id="vSnd" hidden>Activar sonido</button></div></dialog>
 <script>
 {const g=document.getElementById('vg'),v=document.getElementById('vid'),s=document.getElementById('vSnd'),open=()=>{if(g.open)return;g.showModal();v.currentTime=0;v.muted=false;s.hidden=true;v.play().catch(()=>{if(!g.open)return;v.muted=true;s.hidden=false;v.play().catch(()=>{})})};
 s.onclick=()=>{v.muted=false;v.currentTime=0;s.hidden=true;v.play()};v.addEventListener('volumechange',()=>{if(!v.muted)s.hidden=true});
